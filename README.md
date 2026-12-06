@@ -19,25 +19,33 @@ Injection · XSS and unsafe HTML · hardcoded secrets · authentication and acce
 
 ## Installation
 
+Download **`pre-release-security-audit.zip`** from the [latest release](https://github.com/WerewolfQND/pre-release-security-audit/releases/latest). It contains the skill folder with `SKILL.md` inside.
+
 ### Claude apps (claude.ai, desktop, mobile)
 
-1. Download this repository (**Code → Download ZIP**) and unzip it.
-2. Zip the `pre-release-security-audit` folder on its own, so the archive contains that folder with `SKILL.md` inside.
-3. Upload the ZIP in the skills section of Claude's settings. Skill support depends on your plan and, for team plans, your organization's settings.
+Upload `pre-release-security-audit.zip` as it is in the skills section of Claude's settings. Skill support depends on your plan and, for team plans, your organization's settings.
 
 ### Claude Code
 
-Copy the `pre-release-security-audit` folder into your skills directory:
+Unzip the archive into your skills directory:
 
 ```bash
 # for all your projects
-cp -r pre-release-security-audit ~/.claude/skills/
+unzip pre-release-security-audit.zip -d ~/.claude/skills/
 
 # or only for one project
-cp -r pre-release-security-audit <your-project>/.claude/skills/
+unzip pre-release-security-audit.zip -d <your-project>/.claude/skills/
 ```
 
-Start a new session and the skill is available.
+On Windows, extract it to `%USERPROFILE%\.claude\skills\` instead. Start a new session and the skill is available.
+
+### From source
+
+You can also clone this repository and copy the `pre-release-security-audit` folder into the skills directory yourself.
+
+### Updating
+
+Download the newer release and replace the old skill: upload the new ZIP in Claude's settings, or overwrite the folder in your skills directory.
 
 ## Usage
 
