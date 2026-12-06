@@ -1,0 +1,26 @@
+# Servers, APIs, databases and cloud configuration
+
+- **Access control:**
+  - authorization on every object and every endpoint (IDOR/BOLA);
+  - admin and internal endpoints reachable from outside;
+  - multi-tenant data separation.
+- **Authentication:**
+  - password hashing (Argon2id, scrypt, bcrypt);
+  - session and JWT handling (algorithm pinning, expiry, revocation);
+  - MFA for admin accounts;
+  - rate limiting on login and reset flows.
+- **Input:**
+  - validation at the boundary;
+  - mass assignment;
+  - raw SQL/ORM queries;
+  - command execution;
+  - unsafe deserialization;
+  - file uploads (type, size, storage location, served content type).
+- **Outbound requests:** SSRF from user-controlled URLs, including cloud metadata endpoints; webhook signature verification.
+- **Secrets:** stored in a secret manager or environment, never in the repo or images; least-privilege keys; rotation.
+- **Errors and logs:** stack traces or internal details in responses; personal data, tokens or request bodies in logs.
+- **Transport and headers:** TLS 1.3 with hybrid post-quantum key exchange where the platform supports it; HSTS; security headers; CORS allow-lists.
+- **Debug and admin:** debug modes (`DEBUG=True`, Flask/Django debug, verbose GraphQL introspection in production), default credentials, exposed admin panels.
+- **Cloud and infrastructure:** public buckets, open database ports, over-broad IAM roles, unencrypted backups, outdated base images (scan container images).
+- **Abuse and cost:** rate limits and quotas, especially on expensive endpoints.
+- **Privacy:** what personal data is collected, retention, deletion. If EU users are involved, note the basic GDPR obligations.

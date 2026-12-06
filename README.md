@@ -1,21 +1,46 @@
 # Pre-release Security Audit — a Claude skill
 
-An on-demand skill that makes Claude run a **full security audit of a whole project before release** and fix the unsafe parts.
+An on-demand skill that makes Claude run a **full security audit of a whole project before release**, give you a clear, prioritized action list, and fix only what you choose.
 
 It never runs by itself. Nothing happens and no tokens are spent until you explicitly ask for it, which makes it a lightweight alternative to always-on security hooks during development.
 
 ## What it does
 
-1. **Refreshes current guidance first.** Before every audit Claude searches for the newest OWASP Top 10 lists, recent security advisories for your stack (including post-quantum cryptography guidance), and known CVEs for the exact dependency versions you use. If anything newer contradicts the built-in checklist, the newer guidance wins and the report says so.
-2. **Inventories the project:** languages, frameworks, entry points, data storage, network traffic, dependencies.
-3. **Runs an independent audit.** A separate subagent that did not write the code reviews the whole project against the checklist, so the work is not grading itself.
-4. **Verifies every finding** against the code and drops false positives.
-5. **Fixes** critical and high issues with minimal, behaviour-preserving changes. Medium and low issues, or anything that changes features or architecture, are listed for your decision first.
-6. **Re-checks** the fixed areas and writes a short report in your language: verdict, what was fixed, what needs your decision, what was checked and clean, sources used, and the limits of the audit.
+1. **Understands the context first.** Is it an offline single-player game, a public web app, a mobile app with accounts? Every finding is rated against that real exposure, so you get signal instead of noise.
+2. **Refreshes current guidance.** A few focused searches for the newest OWASP Top 10 lists, recent security advisories for your engine, runtime and framework versions, and known CVEs for your exact dependencies. Newer guidance overrides the built-in checklist, and the report says so.
+3. **Audits read-only.** It inventories the project, skips generated and vendor folders, and checks git history for leaked secrets and forgotten files. It never runs your code or installs packages during the audit.
+4. **Gets an independent review.** A separate subagent that did not write the code audits the project against the core checklist plus the checklists for your stack.
+5. **Verifies every finding**, drops false positives and rates each finding on one clear scale: 🔴 Critical · 🟠 High · 🟡 Medium · 🔵 Low · ⚪ Info.
+6. **Reports, then asks.** The first screen of the report shows the verdict, a numbered action list (required, recommended, optional) with effort and who can do each action, and the question *"Which actions should I do now?"*
+7. **Fixes only what you pick**, after a commit or backup, then re-checks the changed areas and sends a short follow-up.
 
-### Checklist areas
+See an [example report](examples/sample-report.md).
 
-Injection · XSS and unsafe HTML · hardcoded secrets · authentication and access control · personal data handling · cryptography (no home-made crypto, modern algorithms, hybrid post-quantum TLS where supported, crypto agility) · dependencies · network security · game/client-side cheating vectors · leftover debug and test code in builds.
+### Depth modes
+
+| Mode | What it covers | When to use |
+|---|---|---|
+| **quick** | Secrets, dependencies, the most dangerous patterns; one pass | Small changes, frequent checks |
+| **standard** (default) | Full checklist with an independent subagent | Before a normal release |
+| **deep** | Every source file, all git branches, second verification pass | Payments, accounts, personal data, first public launch |
+
+### Checklists
+
+- **Core (every project):**
+  - injection;
+  - secrets;
+  - authentication and access control;
+  - personal data;
+  - cryptography (no home-made crypto, hybrid post-quantum TLS where supported, crypto agility);
+  - dependencies and supply chain;
+  - network;
+  - release-build hygiene.
+- **Stack-specific, loaded only when relevant:**
+  - web frontend and browser games;
+  - backend and APIs;
+  - AI/LLM apps (prompt injection, agent tools, MCP);
+  - game engines (Unity, Unreal, Godot);
+  - mobile (iOS, Android).
 
 ## Installation
 
@@ -53,13 +78,34 @@ When your project is ready for release, ask Claude in any language, for example:
 
 > Run a pre-release security audit of this project.
 
-> Do a full security check before release and fix what's unsafe.
+> Do a quick security check before we ship.
+
+> Run a deep security audit and fix all critical issues.
+
+By default Claude reports first and asks which actions to take. It fixes things in the same run only when you ask for it, as in the last example. The report is written in the language of your request, or in the language you ask for.
 
 ### Works best with
 
 - **Web search**, for the up-to-date guidance step. Without it, the audit falls back to the built-in checklist and says so in the report.
 - **Subagents** (Claude Code and Claude apps that support them), for the independent audit. Without them, Claude does a separate clean pass and notes that it was not independent.
 - **Access to the whole project** and, ideally, the ability to run it or its tests after fixes.
+- **Security scanners you already have** (gitleaks, osv-scanner, npm audit, pip-audit, semgrep). Claude uses them if they are installed and never installs anything without asking.
+
+## Repository layout
+
+```
+pre-release-security-audit/
+├── SKILL.md                    # the workflow
+└── references/
+    ├── report-template.md      # report format, verdict and action rules
+    ├── web-frontend.md
+    ├── backend-api.md
+    ├── ai-llm-apps.md
+    ├── game-engines.md
+    └── mobile.md
+examples/sample-report.md       # what a report looks like
+CHANGELOG.md
+```
 
 ## Disclaimer
 
