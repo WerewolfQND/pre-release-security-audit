@@ -1,6 +1,6 @@
-# Pre-release Security Audit — a Claude skill
+# Pre-release Security Audit — an Agent Skill
 
-An on-demand skill that makes Claude run a **full security audit of a whole project before release**, give you a clear, prioritized action list, and fix only what you choose.
+An on-demand skill that makes your AI agent run a **full security audit of a whole project before release**, give you a clear, prioritized action list, and fix only what you choose.
 
 It never runs by itself. Nothing happens and no tokens are spent until you explicitly ask for it, which makes it a lightweight alternative to always-on security hooks during development.
 
@@ -41,6 +41,26 @@ See an [example report](examples/sample-report.md).
   - AI/LLM apps (prompt injection, agent tools, MCP);
   - game engines (Unity, Unreal, Godot);
   - mobile (iOS, Android).
+
+## Works with
+
+The skill uses the open `SKILL.md` format, so any agent that supports Agent Skills can load it.
+
+| Agent | Status |
+|---|---|
+| Claude (claude.ai, desktop, mobile) | ✅ Built and tested |
+| Claude Code | ✅ Built and tested |
+| Other agents with `SKILL.md` support (for example Codex, Gemini CLI, Cursor, GitHub Copilot) | ⚪ Not tested yet |
+
+To install for other agents, use the skills CLI:
+
+```bash
+npx skills add WerewolfQND/pre-release-security-audit --agent '*'
+```
+
+Agents differ in what they support. Without subagents the audit runs as a separate clean pass instead of an independent review. Without web search it uses the built-in checklists and says so in the report. Some agents read only `SKILL.md` and skip the `references/` files, so their reports may be less structured.
+
+If you test it with another agent, please open an issue with your results. The [test kit](tests/README.md) and its scorecard make that easy.
 
 ## Installation
 
@@ -84,7 +104,7 @@ Download the newer release and replace the old skill: upload the new ZIP in Clau
 
 ## Usage
 
-When your project is ready for release, ask Claude in any language, for example:
+When your project is ready for release, ask your agent in any language, for example:
 
 > Run a pre-release security audit of this project.
 
@@ -92,14 +112,14 @@ When your project is ready for release, ask Claude in any language, for example:
 
 > Run a deep security audit and fix all critical issues.
 
-By default Claude reports first and asks which actions to take. It fixes things in the same run only when you ask for it, as in the last example. The report is written in the language of your request, or in the language you ask for.
+By default the agent reports first and asks which actions to take. It fixes things in the same run only when you ask for it, as in the last example. The report is written in the language of your request, or in the language you ask for.
 
 ### Works best with
 
 - **Web search**, for the up-to-date guidance step. Without it, the audit falls back to the built-in checklist and says so in the report.
-- **Subagents** (Claude Code and Claude apps that support them), for the independent audit. Without them, Claude does a separate clean pass and notes that it was not independent.
+- **Subagents** (Claude Code and Claude apps that support them), for the independent audit. Without them, the agent does a separate clean pass and notes that it was not independent.
 - **Access to the whole project** and, ideally, the ability to run it or its tests after fixes.
-- **Security scanners you already have** (gitleaks, osv-scanner, npm audit, pip-audit, semgrep). Claude uses them if they are installed and never installs anything without asking.
+- **Security scanners you already have** (gitleaks, osv-scanner, npm audit, pip-audit, semgrep). The agent uses them if they are installed and never installs anything without asking.
 
 ## Testing the skill
 

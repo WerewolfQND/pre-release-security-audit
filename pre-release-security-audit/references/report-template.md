@@ -20,7 +20,7 @@ Translate headings and fixed phrases into the report language. Keep the order. L
 ### Required before release
 | # | Action | Fixes | Effort | Who |
 |---|---|---|---|---|
-| 1 | <imperative and concrete> | C1 | S | Claude |
+| 1 | <imperative and concrete> | C1 | S | <agent name> |
 
 ### Recommended
 <same table, numbering continues>
@@ -83,4 +83,4 @@ Translate headings and fixed phrases into the report language. Keep the order. L
 - **Recommended**: other Medium and Low findings worth doing before this release.
 - **Optional**: Low and Info items, and hardening for the future.
 - One action may fix several findings; list all their IDs in "Fixes".
-- "Who" is Claude when the change can be made in the project files. It is the user when it needs a GUI, an account, a purchase, a key rotation or a decision only they can make.
+- "Who" is the agent (use its own name, for example Claude) when the change can be made in the project files. It is the user when it needs a GUI, an account, a purchase, a key rotation or a decision only they can make.

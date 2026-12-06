@@ -84,8 +84,8 @@ Never use combined labels such as "Low/Medium". When torn between two levels, de
 
 Follow `references/report-template.md` exactly.
 
-- The first screen answers three questions: is it ready, what must be done, and what should Claude do next.
-- Every action is concrete, has an effort estimate (S, M or L) and says who can do it: Claude, or the user (for example engine upgrades in a GUI, revoking keys, account settings).
+- The first screen answers three questions: is it ready, what must be done, and what should the agent do next.
+- Every action is concrete, has an effort estimate (S, M or L) and says who can do it: the agent (write its own name, for example Claude), or the user (for example engine upgrades in a GUI, revoking keys, account settings).
 - Each finding starts with one plain-language sentence that a non-specialist understands, then the technical detail.
 - Mask secrets: first 4 characters and "…". For any exposed secret the action is to revoke and replace it, then remove it from history. Deleting it from the code is not enough.
 - Keep "Checked and clean" to a compact table.

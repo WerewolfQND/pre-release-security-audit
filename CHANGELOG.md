@@ -10,6 +10,10 @@
 - Setup scripts (`setup-test-repo.ps1`, `setup-test-repo.sh`) that build a standalone copy of any test project with its own git history.
 - A scorecard for comparing skill versions.
 
+### Changed
+- Agent-neutral wording in `SKILL.md` and the report template ("the agent" instead of "Claude").
+- README: "Works with" section listing tested and untested agents, plus the skills CLI command for other agents.
+
 ## 1.1.0 · 2026-12-06
 
 ### Changed
