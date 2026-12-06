@@ -64,6 +64,16 @@ unzip pre-release-security-audit.zip -d <your-project>/.claude/skills/
 
 On Windows, extract it to `%USERPROFILE%\.claude\skills\` instead. Start a new session and the skill is available.
 
+### Any agent (skills CLI)
+
+```bash
+# current project
+npx skills add WerewolfQND/pre-release-security-audit
+
+# all your projects
+npx skills add WerewolfQND/pre-release-security-audit -g
+```
+
 ### From source
 
 You can also clone this repository and copy the `pre-release-security-audit` folder into the skills directory yourself.
