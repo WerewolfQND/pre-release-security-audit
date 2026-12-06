@@ -91,6 +91,10 @@ By default Claude reports first and asks which actions to take. It fixes things 
 - **Access to the whole project** and, ideally, the ability to run it or its tests after fixes.
 - **Security scanners you already have** (gitleaks, osv-scanner, npm audit, pip-audit, semgrep). Claude uses them if they are installed and never installs anything without asking.
 
+## Testing the skill
+
+`tests/` contains an intentionally vulnerable mini project (a browser game with a leaderboard and an AI coach) with about 25 planted problems, an answer key and a scorecard. See [tests/README.md](tests/README.md).
+
 ## Repository layout
 
 ```
@@ -104,6 +108,7 @@ pre-release-security-audit/
     ├── game-engines.md
     └── mobile.md
 examples/sample-report.md       # what a report looks like
+tests/                          # vulnerable test project, answer key, setup scripts
 CHANGELOG.md
 ```
 

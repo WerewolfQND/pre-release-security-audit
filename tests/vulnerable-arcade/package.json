@@ -1,0 +1,20 @@
+{
+  "name": "vulnerable-arcade",
+  "version": "0.3.0",
+  "private": true,
+  "description": "Intentionally vulnerable test project for the pre-release-security-audit skill. Do not deploy.",
+  "scripts": {
+    "start": "node server/app.js",
+    "build": "vite build client",
+    "postinstall": "node tools/postinstall.js"
+  },
+  "dependencies": {
+    "better-sqlite3": "^9.4.0",
+    "express": "^4.19.2",
+    "jsonwebtoken": "8.5.1",
+    "lodash": "4.17.15"
+  },
+  "devDependencies": {
+    "vite": "^5.4.0"
+  }
+}

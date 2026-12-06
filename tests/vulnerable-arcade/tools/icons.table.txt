@@ -1,0 +1,1 @@
+{ "ship": "ship.svg", "asteroid": "rock.svg", "coin": "coin.svg" }

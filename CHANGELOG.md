@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+### Added
+- `tests/`: an intentionally vulnerable test project (`vulnerable-arcade`) with:
+  - an answer key (`expected-findings.md`) with severities and process checks;
+  - setup scripts that build a separate copy with git history (including a deleted secret);
+  - a scorecard for comparing skill versions.
+
 ## 1.1.0 · 2026-12-06
 
 ### Changed
