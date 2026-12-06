@@ -93,7 +93,12 @@ By default Claude reports first and asks which actions to take. It fixes things 
 
 ## Testing the skill
 
-`tests/` contains an intentionally vulnerable mini project (a browser game with a leaderboard and an AI coach) with about 25 planted problems, an answer key and a scorecard. See [tests/README.md](tests/README.md).
+`tests/` contains three small test projects with answer keys and a scorecard:
+- **`vulnerable-arcade`**: a browser game with a leaderboard and an AI coach, with about 25 planted problems;
+- **`offline-space-shooter`**: an offline Unity game, which checks that severity follows context;
+- **`clean-notes-api`**: a carefully written Python API, which checks that the audit does not invent problems.
+
+See [tests/README.md](tests/README.md).
 
 ## Repository layout
 
@@ -108,7 +113,7 @@ pre-release-security-audit/
     ├── game-engines.md
     └── mobile.md
 examples/sample-report.md       # what a report looks like
-tests/                          # vulnerable test project, answer key, setup scripts
+tests/                          # test projects, answer keys (tests/expected/), setup scripts
 CHANGELOG.md
 ```
 

@@ -3,10 +3,12 @@
 ## Unreleased
 
 ### Added
-- `tests/`: an intentionally vulnerable test project (`vulnerable-arcade`) with:
-  - an answer key (`expected-findings.md`) with severities and process checks;
-  - setup scripts that build a separate copy with git history (including a deleted secret);
-  - a scorecard for comparing skill versions.
+- `tests/`, with three test projects and answer keys in `tests/expected/`:
+  - `vulnerable-arcade`: browser game with a Node.js API and an AI coach, about 25 planted problems;
+  - `offline-space-shooter`: offline Unity game for game-engine checks and context-based severity;
+  - `clean-notes-api`: carefully written FastAPI service for false-positive checks and a green verdict.
+- Setup scripts (`setup-test-repo.ps1`, `setup-test-repo.sh`) that build a standalone copy of any test project with its own git history.
+- A scorecard for comparing skill versions.
 
 ## 1.1.0 · 2026-12-06
 

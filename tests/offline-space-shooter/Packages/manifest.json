@@ -1,0 +1,15 @@
+{
+  "scopedRegistries": [
+    {
+      "name": "Community Tools",
+      "url": "http://packages.community-tools.invalid",
+      "scopes": [ "com.communitytools" ]
+    }
+  ],
+  "dependencies": {
+    "com.communitytools.fxpack": "1.4.0",
+    "com.unity.inputsystem": "1.7.0",
+    "com.unity.textmeshpro": "3.0.6",
+    "com.vendor.adsdk": "file:../LocalPackages/com.vendor.adsdk-2.1.0.tgz"
+  }
+}
